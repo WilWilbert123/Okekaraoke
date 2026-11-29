@@ -692,7 +692,7 @@ export function MiniTVPlayer({
             <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-500/20 border border-teal-500/40 text-teal-300 font-extrabold text-[10px] tracking-wider uppercase shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping" />
               <Smartphone size={11} className="text-teal-400" />
-              <span>{!isDeviceOnline ? 'OFFLINE' : (effectiveOfflineUrl ? 'OFFLINE PLAY' : 'SOLO MODE')}</span>
+              <span>{!isDeviceOnline ? 'OFFLINE' : (effectiveOfflineUrl ? 'OFFLINE' : '')}</span>
             </div>
 
             {effectiveCurrentSong ? (
@@ -702,7 +702,7 @@ export function MiniTVPlayer({
               </div>
             ) : (
               <span className="text-zinc-400 text-[11px] font-medium truncate">
-                Ready to Sing · Search songs below
+
               </span>
             )}
           </div>
@@ -778,7 +778,7 @@ export function MiniTVPlayer({
             }}
             onLoadedData={(e) => {
               if (isPlaying) {
-                e.currentTarget.play().catch(() => {});
+                e.currentTarget.play().catch(() => { });
               }
             }}
             className="w-full h-full object-contain bg-black"

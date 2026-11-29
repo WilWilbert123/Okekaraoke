@@ -6,7 +6,7 @@
 // ============================================================
 
 import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
-import { Mic2, Wifi, WifiOff, RefreshCw, Search, MessageSquare, ListMusic, Star, Pencil, Check, X, QrCode, Download, Settings, Megaphone, Tv, Smartphone } from 'lucide-react';
+import { Mic2, Wifi, WifiOff, RefreshCw, Search, MessageSquare, ListMusic, Star, Pencil, Check, X, QrCode, Settings, Megaphone, Tv, Smartphone } from 'lucide-react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { SongSearch } from '@/components/remote/SongSearch';
 import { RoomChat } from '@/components/remote/RoomChat';
@@ -19,10 +19,8 @@ import { SettingsModal } from '@/components/remote/SettingsModal';
 import { ShoutoutModal } from '@/components/remote/ShoutoutModal';
 import { TransferRoomModal } from '@/components/remote/TransferRoomModal';
 import { MiniTVPlayer } from '@/components/remote/MiniTVPlayer';
-import { AppUpdateBanner } from '@/components/AppUpdateBanner';
 import { useRealtime } from '@/hooks/useRealtime';
 import { useHeartbeat } from '@/hooks/useHeartbeat';
-import { usePWAInstall } from '@/hooks/usePWAInstall';
 import { getOrCreateGuestSession, updateGuestSession, setGuestSessionForInstance } from '@/lib/auth/guestSession';
 import { createClient } from '@/lib/supabase/client';
 import { addSongToHistory } from '@/lib/utils/songHistory';
@@ -86,7 +84,6 @@ export function RemotePageClient({ roomCode }: RemotePageClientProps) {
     togglePlay: () => void;
     stopSong?: (targetQueueItemId?: string) => void;
   } | null>(null);
-  const { isInstallable, installApp } = usePWAInstall();
   const activePlaybackProgress = isSoloTVMode ? soloPlaybackProgress : tvPlaybackProgress;
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isChatFocused, setIsChatFocused] = useState(false);
@@ -1275,9 +1272,6 @@ export function RemotePageClient({ roomCode }: RemotePageClientProps) {
         overflow: 'hidden',
       }}
     >
-      {/* App Update Notification Banner (Mobile App only) */}
-      <AppUpdateBanner />
-
       {/* Name entry modal */}
       <NameModal open={showNameModal} onConfirm={handleNameConfirm} />
 
@@ -1327,17 +1321,6 @@ export function RemotePageClient({ roomCode }: RemotePageClientProps) {
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {isInstallable && (
-              <button
-                onClick={installApp}
-                className="p-1.5 rounded-lg bg-teal-400 hover:bg-teal-300 text-black flex items-center justify-center transition-all active:scale-95 shadow-sm shrink-0"
-                title="Install App (Google Play)"
-                aria-label="Install App (Google Play)"
-              >
-                <Download size={14} />
-              </button>
-            )}
-
             {connectionStatus !== 'connected' && (
               <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-zinc-900 border border-zinc-800">
                 <StatusIcon
