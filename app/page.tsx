@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Mic2, Tv2, Smartphone, Music2, ChevronRight, Wifi, Download, History, QrCode } from 'lucide-react';
+import { Mic2, Tv2, Smartphone, Music2, ChevronRight, Wifi, History, QrCode } from 'lucide-react';
 import { getOrCreateGuestSession } from '@/lib/auth/guestSession';
-import { usePWAInstall } from '@/hooks/usePWAInstall';
 import Ballpit from '@/components/Ballpit/Ballpit';
 import { IntroSplash } from '@/components/IntroSplash';
 import { createClient } from '@/lib/supabase/client';
@@ -25,7 +24,6 @@ export default function LandingPage() {
   const [isMobileDevice, setIsMobileDevice] = useState<boolean>(false);
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [lastOnlineRoom, setLastOnlineRoom] = useState<string | null>(null);
-  const { isInstallable, isStandalone, installApp } = usePWAInstall();
 
   useEffect(() => {
     const checkNetworkAndRooms = () => {
@@ -738,19 +736,6 @@ export default function LandingPage() {
                 )}
               </button>
             </form>
-          )}
-
-          {/* PWA Mobile App Installation Prompt */}
-          {!isStandalone && (
-            <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-slate-200/80 text-center">
-              <button
-                onClick={installApp}
-                className="w-full py-2 sm:py-2.5 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-300 text-slate-800 text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-2 active:scale-95"
-              >
-                <Download size={14} className="text-indigo-600" />
-                <span>Install App</span>
-              </button>
-            </div>
           )}
 
           {/* Footer */}
