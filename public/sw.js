@@ -3,7 +3,7 @@
 // Full offline support for 1-Device Solo Karaoke & Remote Rooms
 // ============================================================
 
-const CACHE_NAME = 'okekaraoke-pwa-v3';
+const CACHE_NAME = 'okekaraoke-pwa-v4';
 
 const PRECACHE_URLS = [
   '/',
@@ -61,8 +61,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Skip API routes, extensions, and range requests (video streams)
+  // Skip localhost dev requests, API routes, extensions, and range requests (video streams)
   if (
+    url.hostname === 'localhost' ||
+    url.hostname === '127.0.0.1' ||
     url.pathname.startsWith('/api/') ||
     request.headers.get('range') ||
     !url.protocol.startsWith('http')

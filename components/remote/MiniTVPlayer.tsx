@@ -8,7 +8,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { Tv, Smartphone, Play, Pause, SkipForward, RotateCcw, Volume2, VolumeX, Maximize2, Minimize2, ChevronUp, ChevronDown, X, Mic2, Music, Sparkles, ExternalLink } from 'lucide-react';
+import { Tv, Smartphone, Play, Pause, SkipForward, RotateCcw, Volume2, VolumeX, Maximize2, Minimize2, ChevronUp, ChevronDown, X, Mic2, Music, ExternalLink } from 'lucide-react';
 import { YouTubePlayer, type YouTubePlayerRef } from '@/components/tv/YouTubePlayer';
 import { AudioVisualizer } from '@/components/tv/AudioVisualizer';
 import { useRealtime } from '@/hooks/useRealtime';
@@ -808,7 +808,6 @@ export function MiniTVPlayer({
             <h3 className="text-sm font-extrabold text-white mb-1 flex items-center gap-1.5">
               <Smartphone size={15} className="text-teal-400" />
               <span>1-Device Mode Ready</span>
-              <Sparkles size={14} className="text-amber-400" />
             </h3>
             <p className="text-[11px] text-zinc-400 max-w-[280px]">
               Sing right on your phone! Search &amp; reserve any song below to play video and lyrics directly on this 1 device (No TV required).

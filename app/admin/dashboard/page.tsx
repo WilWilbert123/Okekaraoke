@@ -35,7 +35,6 @@ import {
   Megaphone,
   Pin,
   Layout,
-  Sparkles,
   Database,
   FileText,
   HardDrive,
@@ -313,11 +312,10 @@ function OverviewTab({ analytics, onRefresh, loading }: { analytics: AnalyticsDa
 
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <span
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                        isRoomLive
-                          ? 'bg-green-500/10 text-green-400 border border-green-500/20'
-                          : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                      }`}
+                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${isRoomLive
+                        ? 'bg-green-500/10 text-green-400 border border-green-500/20'
+                        : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                        }`}
                     >
                       {isRoomLive ? '● LIVE ONLINE' : 'IDLE / OFFLINE'}
                     </span>
@@ -376,9 +374,8 @@ function OverviewTab({ analytics, onRefresh, loading }: { analytics: AnalyticsDa
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <div
-                      className={`w-2 h-2 rounded-full ${
-                        dev.is_online ? 'bg-green-400 animate-pulse' : 'bg-slate-600'
-                      }`}
+                      className={`w-2 h-2 rounded-full ${dev.is_online ? 'bg-green-400 animate-pulse' : 'bg-slate-600'
+                        }`}
                     />
                     <p className="text-xs font-bold text-white">{dev.device_name || 'Guest Remote'}</p>
                     <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
@@ -611,7 +608,7 @@ function BannerTab({
         {/* SELECT BACKGROUND THEME */}
         <div>
           <label className="block text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles size={13} className="text-indigo-400" />
+
             <span>Select Background Theme</span>
           </label>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 mb-6">
@@ -621,7 +618,7 @@ function BannerTab({
               { id: 'navy', name: 'Solid Midnight Navy', desc: '⚡ Zero Lag: Deep midnight blue background', Icon: Circle },
               { id: 'purple', name: 'Solid Deep Purple', desc: '⚡ Zero Lag: Luxury dark purple background', Icon: Circle },
               { id: 'classic', name: 'Classic 3D Spheres', desc: '3D animated black & white grayscale bubbles', Icon: Tv },
-              { id: 'christmas', name: 'Christmas 3D Theme', desc: '3D animated colors with blinking lights effect', Icon: Sparkles },
+              { id: 'christmas', name: 'Christmas 3D Theme', desc: '3D animated colors with blinking lights effect', Icon: ImageIcon },
               { id: '90s', name: '90s Retro 3D', desc: '3D animated neon colors and synthwave vibes', Icon: Radio },
               { id: 'bubble', name: 'Soap Bubble 3D', desc: '3D animated light cyan and pink bubbles', Icon: Circle },
               { id: 'summer', name: 'Summer Vibes 3D', desc: '3D animated warm sunset orange & pink', Icon: Sun },
@@ -634,11 +631,10 @@ function BannerTab({
                 <div
                   key={typeOption.id}
                   onClick={() => setBanner({ ...banner, theme: typeOption.id })}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between select-none ${
-                    selected
-                      ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-lg'
-                      : 'bg-white/[0.02] border-white/10 text-slate-400 hover:bg-white/[0.04]'
-                  }`}
+                  className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between select-none ${selected
+                    ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-lg'
+                    : 'bg-white/[0.02] border-white/10 text-slate-400 hover:bg-white/[0.04]'
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <OptionIcon size={16} className={selected ? 'text-indigo-400' : 'text-slate-400'} />
@@ -665,7 +661,7 @@ function BannerTab({
               { id: 'ticker', name: 'Top Header Ticker', desc: 'Running marquee ticker at top header', Icon: Tv },
               { id: 'side_card', name: 'Side Ad Box', desc: 'Floating glass ad card on top right side', Icon: Pin },
               { id: 'bottom_bar', name: 'Bottom Edge Bar', desc: 'Running ticker bar fixed along bottom edge', Icon: Layout },
-              { id: 'popup', name: 'Slow Bouncing Card', desc: 'Smooth slow bouncing floating banner on screen', Icon: Sparkles },
+              { id: 'popup', name: 'Slow Bouncing Card', desc: 'Smooth slow bouncing floating banner on screen', Icon: Layers },
             ].map((typeOption) => {
               const selected = (banner.banner_type || 'ticker') === typeOption.id;
               const OptionIcon = typeOption.Icon;
@@ -673,11 +669,10 @@ function BannerTab({
                 <div
                   key={typeOption.id}
                   onClick={() => setBanner({ ...banner, banner_type: typeOption.id as any })}
-                  className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between select-none ${
-                    selected
-                      ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-lg'
-                      : 'bg-white/[0.02] border-white/10 text-slate-400 hover:bg-white/[0.04]'
-                  }`}
+                  className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col justify-between select-none ${selected
+                    ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-lg'
+                    : 'bg-white/[0.02] border-white/10 text-slate-400 hover:bg-white/[0.04]'
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <OptionIcon size={16} className={selected ? 'text-indigo-400' : 'text-slate-400'} />
@@ -768,7 +763,6 @@ function BannerTab({
               {/* Quick Clickable Sample Chips */}
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 custom-scrollbar text-[11px]">
                 <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider shrink-0 flex items-center gap-1">
-                  <Sparkles size={11} className="text-amber-400" />
                   <span>Quick Pick:</span>
                 </span>
                 {[
@@ -807,9 +801,8 @@ function BannerTab({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <div
-                    className={`p-2 rounded-xl mt-0.5 shrink-0 ${
-                      banner.banner_rotate_enabled ? 'bg-indigo-500/20 text-indigo-400' : 'bg-white/5 text-slate-400'
-                    }`}
+                    className={`p-2 rounded-xl mt-0.5 shrink-0 ${banner.banner_rotate_enabled ? 'bg-indigo-500/20 text-indigo-400' : 'bg-white/5 text-slate-400'
+                      }`}
                   >
                     <Repeat
                       size={16}
@@ -821,11 +814,10 @@ function BannerTab({
                     <div className="flex items-center gap-2">
                       <p className="text-xs font-bold text-white">Auto-Change Banners Randomly</p>
                       <span
-                        className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider ${
-                          banner.banner_rotate_enabled
-                            ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                            : 'bg-slate-700/50 text-slate-400'
-                        }`}
+                        className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider ${banner.banner_rotate_enabled
+                          ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                          : 'bg-slate-700/50 text-slate-400'
+                          }`}
                       >
                         {banner.banner_rotate_enabled ? 'REALTIME ROTATION ON' : 'OFF'}
                       </span>
@@ -869,12 +861,12 @@ function BannerTab({
                         {(banner.banner_speed ?? 35) <= 20
                           ? '⚡ Fast (20s)'
                           : (banner.banner_speed ?? 35) <= 35
-                          ? '🚶 Normal (35s)'
-                          : (banner.banner_speed ?? 35) <= 50
-                          ? '⭐ Slow & Relaxed (50s)'
-                          : (banner.banner_speed ?? 35) <= 70
-                          ? '🐢 Very Slow (65s)'
-                          : '💤 Ultra Slow (80s)'}
+                            ? '🚶 Normal (35s)'
+                            : (banner.banner_speed ?? 35) <= 50
+                              ? '⭐ Slow & Relaxed (50s)'
+                              : (banner.banner_speed ?? 35) <= 70
+                                ? '🐢 Very Slow (65s)'
+                                : '💤 Ultra Slow (80s)'}
                       </span>
                       <span className="text-[10px] text-slate-400 font-medium">Unified Slider</span>
                     </div>
@@ -918,7 +910,6 @@ function BannerTab({
                   {/* Total Cycles / Loop Mode */}
                   <div>
                     <label className="block text-[11px] font-bold text-slate-300 mb-1 flex items-center gap-1">
-                      <Sparkles size={12} className="text-amber-400" />
                       <span>TV Loop / Total Repetitions:</span>
                     </label>
                     <select
@@ -938,7 +929,7 @@ function BannerTab({
                   {/* Real-time Pool Info & Shuffle Trigger */}
                   <div className="sm:col-span-2 flex items-center justify-between gap-2 p-2.5 rounded-lg bg-indigo-950/40 border border-indigo-500/20 text-xs">
                     <div className="flex items-center gap-2 text-indigo-200 text-[11px]">
-                      <Sparkles size={13} className="text-amber-400 shrink-0" />
+
                       <span>
                         TV shows each joke <strong>{banner.banner_repeat_count ?? 1}x</strong> for{' '}
                         <strong>{banner.banner_speed ?? 35}s</strong>,{' '}
@@ -987,12 +978,12 @@ function BannerTab({
                     {(banner.banner_speed ?? 35) <= 20
                       ? 'Fast'
                       : (banner.banner_speed ?? 35) <= 35
-                      ? 'Normal'
-                      : (banner.banner_speed ?? 35) <= 50
-                      ? 'Slow (Relaxed)'
-                      : (banner.banner_speed ?? 35) <= 70
-                      ? 'Very Slow'
-                      : 'Ultra Slow'}
+                        ? 'Normal'
+                        : (banner.banner_speed ?? 35) <= 50
+                          ? 'Slow (Relaxed)'
+                          : (banner.banner_speed ?? 35) <= 70
+                            ? 'Very Slow'
+                            : 'Ultra Slow'}
                   </span>
                 </div>
               </div>
@@ -1035,11 +1026,10 @@ function BannerTab({
                           banner_rotate_interval: preset.val,
                         });
                       }}
-                      className={`flex-1 py-1 rounded-lg text-[10px] font-bold transition-all border ${
-                        isActive
-                          ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
-                          : 'bg-white/[0.03] text-slate-400 border-white/5 hover:bg-white/[0.08] hover:text-white'
-                      }`}
+                      className={`flex-1 py-1 rounded-lg text-[10px] font-bold transition-all border ${isActive
+                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
+                        : 'bg-white/[0.03] text-slate-400 border-white/5 hover:bg-white/[0.08] hover:text-white'
+                        }`}
                     >
                       {preset.label}
                     </button>
@@ -1361,9 +1351,8 @@ function SongsTab({ songs, totalCount, onRefresh }: { songs: Song[]; totalCount:
                   <td className="py-3 px-2 text-slate-500 whitespace-nowrap">{song.category ?? '—'}</td>
                   <td className="py-3 px-2 whitespace-nowrap">
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        song.is_active ? 'bg-green-500/10 text-green-400' : 'bg-slate-500/10 text-slate-500'
-                      }`}
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${song.is_active ? 'bg-green-500/10 text-green-400' : 'bg-slate-500/10 text-slate-500'
+                        }`}
                     >
                       {song.is_active ? 'ACTIVE' : 'INACTIVE'}
                     </span>
@@ -1565,22 +1554,20 @@ function RoomsTab({
           <button
             type="button"
             onClick={() => setFilterCategory('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-              filterCategory === 'all'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
-            }`}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${filterCategory === 'all'
+              ? 'bg-indigo-600 text-white shadow-md'
+              : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+              }`}
           >
             All Rooms ({roomsList.length})
           </button>
           <button
             type="button"
             onClick={() => setFilterCategory('online')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              filterCategory === 'online'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
-            }`}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${filterCategory === 'online'
+              ? 'bg-emerald-600 text-white shadow-md'
+              : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+              }`}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Online ({onlineRooms.length})</span>
@@ -1588,11 +1575,10 @@ function RoomsTab({
           <button
             type="button"
             onClick={() => setFilterCategory('offline')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-              filterCategory === 'offline'
-                ? 'bg-amber-600 text-white shadow-md'
-                : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
-            }`}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${filterCategory === 'offline'
+              ? 'bg-amber-600 text-white shadow-md'
+              : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+              }`}
           >
             <AlertTriangle size={12} className="text-amber-300" />
             <span>Offline / Idle ({offlineRooms.length})</span>
@@ -1639,15 +1625,14 @@ function RoomsTab({
                   background: isKilled
                     ? 'rgba(239, 68, 68, 0.05)'
                     : isIdle
-                    ? 'rgba(245, 158, 11, 0.03)'
-                    : 'rgba(255, 255, 255, 0.02)',
-                  border: `1px solid ${
-                    isKilled
-                      ? 'rgba(239, 68, 68, 0.2)'
-                      : isIdle
+                      ? 'rgba(245, 158, 11, 0.03)'
+                      : 'rgba(255, 255, 255, 0.02)',
+                  border: `1px solid ${isKilled
+                    ? 'rgba(239, 68, 68, 0.2)'
+                    : isIdle
                       ? 'rgba(245, 158, 11, 0.2)'
                       : 'rgba(255, 255, 255, 0.06)'
-                  }`,
+                    }`,
                 }}
               >
                 <div className="flex items-start md:items-center gap-3.5 flex-1 min-w-0">
@@ -1776,22 +1761,20 @@ function RoomsTab({
                 <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-white/10">
                   <button
                     onClick={() => setInspectorView('tv')}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
-                      inspectorView === 'tv'
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${inspectorView === 'tv'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-white'
+                      }`}
                   >
                     <Tv size={13} />
                     TV Screen
                   </button>
                   <button
                     onClick={() => setInspectorView('remote')}
-                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
-                      inspectorView === 'remote'
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:text-white'
-                    }`}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${inspectorView === 'remote'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-white'
+                      }`}
                   >
                     <Smartphone size={13} />
                     Remote Control
@@ -1926,7 +1909,7 @@ function FeedbacksTab() {
           setChatMessages(json.data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     const supabase = createClient();
     const filterStr = targetSessionId ? `session_id=eq.${targetSessionId}` : `feedback_id=eq.${targetFeedbackId}`;
@@ -2003,11 +1986,10 @@ function FeedbacksTab() {
           <div className="flex bg-slate-900/90 p-1 rounded-xl border border-slate-800">
             <button
               onClick={() => setSubTab('feedbacks')}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-                subTab === 'feedbacks'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${subTab === 'feedbacks'
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               <MessageSquare size={14} />
               <span>Feedbacks &amp; Reports ({feedbacks.length})</span>
@@ -2015,11 +1997,10 @@ function FeedbacksTab() {
 
             <button
               onClick={() => setSubTab('live_chats')}
-              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 relative ${
-                subTab === 'live_chats'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 relative ${subTab === 'live_chats'
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               <Send size={13} />
               <span>Live Support Chats ({supportChats.length})</span>
@@ -2034,11 +2015,10 @@ function FeedbacksTab() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold capitalize transition-colors ${
-                  filter === cat
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className={`px-3 py-1 rounded-lg text-xs font-bold capitalize transition-colors ${filter === cat
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-white'
+                  }`}
               >
                 {cat === 'all' ? 'All' : cat === 'song_request' ? 'Song Requests' : cat}
               </button>
@@ -2132,13 +2112,12 @@ function FeedbacksTab() {
               <div className="space-y-1.5 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1 ${
-                      item.category === 'bug'
-                        ? 'bg-red-500/20 text-red-300 border border-red-500/30'
-                        : item.category === 'song_request'
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider flex items-center gap-1 ${item.category === 'bug'
+                      ? 'bg-red-500/20 text-red-300 border border-red-500/30'
+                      : item.category === 'song_request'
                         ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
                         : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                    }`}
+                      }`}
                   >
                     {item.category === 'song_request' ? (
                       <>
@@ -2262,11 +2241,10 @@ function FeedbacksTab() {
                         </span>
                       </div>
                       <div
-                        className={`p-3 rounded-xl max-w-[85%] text-xs leading-relaxed ${
-                          isAdmin
-                            ? 'bg-indigo-600 text-white rounded-tr-none'
-                            : 'bg-slate-800 text-slate-200 rounded-tl-none border border-slate-700'
-                        }`}
+                        className={`p-3 rounded-xl max-w-[85%] text-xs leading-relaxed ${isAdmin
+                          ? 'bg-indigo-600 text-white rounded-tr-none'
+                          : 'bg-slate-800 text-slate-200 rounded-tl-none border border-slate-700'
+                          }`}
                       >
                         {msg.message}
                       </div>
