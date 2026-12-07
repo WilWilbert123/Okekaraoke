@@ -25,7 +25,6 @@ import {
   Download,
   HardDrive,
   Smartphone,
-  Sparkles,
   Search,
   Maximize2,
   Minimize2,

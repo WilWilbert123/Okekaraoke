@@ -178,8 +178,8 @@ export function SettingsModal({
 
   const shareMessage =
     shareTarget === 'room' && roomCode
-      ? `Join my OkeKaraoke room (${roomCode}) and let's sing karaoke together! 🎤✨`
-      : `Sing karaoke together on OkeKaraoke! Free online karaoke for everyone 🎤✨`;
+      ? `Join my OkeKaraoke room (${roomCode}) and let's sing karaoke together! 🎤`
+      : `Sing karaoke together on OkeKaraoke! Free online karaoke for everyone 🎤`;
 
   const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareMessage} ${currentUrl}`)}`;
   const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;

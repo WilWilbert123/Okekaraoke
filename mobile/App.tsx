@@ -23,24 +23,51 @@ const APP_VERSION = '1.1.9';
 
 export default function App() {
   const webViewRef = useRef<WebView>(null);
+  const lastGoodOriginRef = useRef<string>(PRIMARY_URL.replace(/\/$/, ''));
+  const offlineFallbackTriedRef = useRef<boolean>(false);
   const [currentUrl, setCurrentUrl] = useState<string>(PRIMARY_URL);
+  const [isOfflineMode, setIsOfflineMode] = useState(false);
+  const [isOpeningOffline, setIsOpeningOffline] = useState(false);
   const [isRetrying, setIsRetrying] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
 
   // ── Switch to fallback if primary fails in WebView ───────────
   const handleDomainFailure = useCallback(() => {
-    if (currentUrl === PRIMARY_URL) {
+    if (currentUrl === PRIMARY_URL && !isOfflineMode) {
       console.warn('[App] Primary domain unreachable in WebView, falling back to Vercel URL:', FALLBACK_URL);
       setCurrentUrl(FALLBACK_URL);
       setReloadKey((prev) => prev + 1);
     }
-  }, [currentUrl]);
+  }, [currentUrl, isOfflineMode]);
 
   const handleWebViewError = (event: WebViewErrorEvent) => {
     const { nativeEvent } = event;
-    console.warn('[WebView Error]', nativeEvent.description, nativeEvent.code);
-    // If primary domain fails with DNS/host lookup error, switch to backup
+    const desc = nativeEvent.description || '';
+    console.warn('[WebView Error]', desc, nativeEvent.code);
+    setIsOpeningOffline(false);
+    setIsRetrying(false);
+
+    // If we are trying to enter Offline Mode and /remote/OFFLINE wasn't in HTTP cache yet,
+    // fall back once to the cached primary root shell so the Service Worker / app can load offline.
+    if (isOfflineMode) {
+      if (currentUrl.includes('/remote/OFFLINE') && !offlineFallbackTriedRef.current) {
+        offlineFallbackTriedRef.current = true;
+        const rootOfflineUrl = `${lastGoodOriginRef.current}/`;
+        console.log('[App] /remote/OFFLINE not cached directly, falling back to cached root:', rootOfflineUrl);
+        setCurrentUrl(rootOfflineUrl);
+        setReloadKey((prev) => prev + 1);
+      }
+      return;
+    }
+
+    // Do not fail over to backup domain if the device itself has no internet connection
+    const isOfflineError =
+      desc.includes('ERR_INTERNET_DISCONNECTED') ||
+      desc.includes('ERR_NETWORK_CHANGED');
+
+    // If primary domain fails with DNS/host lookup error while online, switch to backup
     if (
+      !isOfflineError &&
       currentUrl === PRIMARY_URL &&
       (nativeEvent.code === -2 || nativeEvent.code === -6 || nativeEvent.code === -105)
     ) {
@@ -60,6 +87,7 @@ export default function App() {
       url.endsWith('.vercel.app/');
 
     if (
+      !isOfflineMode &&
       isMainDoc &&
       currentUrl === PRIMARY_URL &&
       (nativeEvent.statusCode >= 500 || nativeEvent.statusCode === 404)
@@ -72,34 +100,34 @@ export default function App() {
   // ── Retry connection button ──────────────────────────────────
   const handleRetry = () => {
     setIsRetrying(true);
+    setIsOfflineMode(false);
+    setIsOpeningOffline(false);
+    offlineFallbackTriedRef.current = false;
     // Reset to primary URL to try loading again
     setCurrentUrl(PRIMARY_URL);
     setReloadKey((prev) => prev + 1);
     setTimeout(() => {
-      webViewRef.current?.reload();
       setIsRetrying(false);
-    }, 1200);
+    }, 1500);
   };
 
   // ── Proceed to Offline Solo Karaoke Mode ───────────────────────
   const handleProceedToOfflineMode = () => {
-    const base = (currentUrl || PRIMARY_URL).replace(/\/remote\/.*$/, '').replace(/\/$/, '');
+    setIsOpeningOffline(true);
+    setIsRetrying(false);
+    setIsOfflineMode(true);
+    offlineFallbackTriedRef.current = false;
+
+    // Always use the last known working origin (defaults to PRIMARY_URL),
+    // never the uncached fallback domain, so Service Worker cache & downloaded songs load properly.
+    const base = lastGoodOriginRef.current || PRIMARY_URL.replace(/\/$/, '');
     const offlineUrl = `${base}/remote/OFFLINE`;
-    console.log('[App] Proceeding to offline mode URL:', offlineUrl);
+    console.log('[App] Proceeding to offline mode URL (cache-first):', offlineUrl);
     setCurrentUrl(offlineUrl);
     setReloadKey((prev) => prev + 1);
-
-    // Also attempt client-side navigation in case the DOM is still active
-    webViewRef.current?.injectJavaScript(`
-      try {
-        if (window.location.pathname !== '/remote/OFFLINE') {
-          window.location.href = '/remote/OFFLINE';
-        } else {
-          window.location.reload();
-        }
-      } catch (e) {}
-      true;
-    `);
+    setTimeout(() => {
+      setIsOpeningOffline(false);
+    }, 1500);
   };
 
   const renderErrorScreen = () => {
@@ -128,12 +156,20 @@ export default function App() {
             style={styles.primaryOfflineButton}
             onPress={handleProceedToOfflineMode}
             activeOpacity={0.85}
+            disabled={isOpeningOffline}
           >
-            <View style={styles.buttonContent}>
-              <Ionicons name="musical-notes" size={18} color="#000000" style={styles.buttonIcon} />
-              <Text style={styles.primaryOfflineButtonText}>Proceed to Offline Mode</Text>
-              <Ionicons name="arrow-forward" size={16} color="#000000" style={styles.buttonIconRight} />
-            </View>
+            {isOpeningOffline ? (
+              <View style={styles.buttonContent}>
+                <ActivityIndicator color="#000000" size="small" style={styles.buttonIcon} />
+                <Text style={styles.primaryOfflineButtonText}>Opening Offline Mode...</Text>
+              </View>
+            ) : (
+              <View style={styles.buttonContent}>
+                <Ionicons name="musical-notes" size={18} color="#000000" style={styles.buttonIcon} />
+                <Text style={styles.primaryOfflineButtonText}>Proceed to Offline Mode</Text>
+                <Ionicons name="arrow-forward" size={16} color="#000000" style={styles.buttonIconRight} />
+              </View>
+            )}
           </TouchableOpacity>
 
           {/* Secondary Action: Retry Connection */}
@@ -183,13 +219,13 @@ export default function App() {
         mediaPlaybackRequiresUserAction={false}
         javaScriptEnabled={true}
         domStorageEnabled={true}
-        databaseEnabled={true}
         allowFileAccess={true}
         allowFileAccessFromFileURLs={true}
         allowUniversalAccessFromFileURLs={true}
         originWhitelist={['*']}
         mixedContentMode="always"
         cacheEnabled={true}
+        cacheMode={isOfflineMode ? 'LOAD_CACHE_ELSE_NETWORK' : 'LOAD_DEFAULT'}
         thirdPartyCookiesEnabled={true}
         sharedCookiesEnabled={true}
         userAgent={`Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Mobile Safari/537.36 OkeKaraokeMobile/${APP_VERSION}`}
@@ -197,6 +233,16 @@ export default function App() {
         setSupportMultipleWindows={false}
         androidLayerType="hardware"
         startInLoadingState={true}
+        onLoadEnd={(e) => {
+          setIsOpeningOffline(false);
+          setIsRetrying(false);
+          const loadedUrl = e.nativeEvent?.url || '';
+          if (loadedUrl.startsWith(PRIMARY_URL)) {
+            lastGoodOriginRef.current = PRIMARY_URL.replace(/\/$/, '');
+          } else if (loadedUrl.startsWith(FALLBACK_URL) && !isOfflineMode) {
+            lastGoodOriginRef.current = FALLBACK_URL.replace(/\/$/, '');
+          }
+        }}
         onError={handleWebViewError}
         onHttpError={handleHttpError}
         renderError={renderErrorScreen}

@@ -6,7 +6,7 @@
 // ============================================================
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Flame, Smile, Frown, Sparkles, PartyPopper, Heart } from 'lucide-react';
+import { Flame, Smile, Frown, Zap, PartyPopper, Heart } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 // ── Clean SVG reaction catalogue ────────────────────────────────
@@ -14,7 +14,7 @@ export const REACTION_ITEMS = [
   { id: 'fire',   icon: Flame,       label: 'Fire',    color: '#f97316' },
   { id: 'haha',   icon: Smile,       label: 'Haha',    color: '#eab308' },
   { id: 'sad',    icon: Frown,       label: 'Sad',     color: '#38bdf8' },
-  { id: 'wow',    icon: Sparkles,    label: 'Wow',     color: '#a855f7' },
+  { id: 'wow',    icon: Zap,         label: 'Wow',     color: '#a855f7' },
   { id: 'cheers', icon: PartyPopper, label: 'Cheers',  color: '#f59e0b' },
   { id: 'love',   icon: Heart,       label: 'Love',    color: '#ec4899' },
 ] as const;

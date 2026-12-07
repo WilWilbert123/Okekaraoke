@@ -8,7 +8,7 @@
 // ============================================================
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Flame, Smile, Frown, Sparkles, PartyPopper, Heart } from 'lucide-react';
+import { Flame, Smile, Frown, Zap, PartyPopper, Heart } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 const MAX_PARTICLES = 20;
@@ -17,7 +17,7 @@ const REACTION_ITEMS = [
   { id: 'fire',   icon: Flame,       color: '#f97316' },
   { id: 'haha',   icon: Smile,       color: '#eab308' },
   { id: 'sad',    icon: Frown,       color: '#38bdf8' },
-  { id: 'wow',    icon: Sparkles,    color: '#a855f7' },
+  { id: 'wow',    icon: Zap,         color: '#a855f7' },
   { id: 'cheers', icon: PartyPopper, color: '#f59e0b' },
   { id: 'love',   icon: Heart,       color: '#ec4899' },
 ] as const;

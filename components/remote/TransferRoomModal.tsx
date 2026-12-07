@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Tv, ArrowRightLeft, Copy, Check, ExternalLink, X, Smartphone, Sparkles, Wifi } from 'lucide-react';
+import { Tv, ArrowRightLeft, Copy, Check, ExternalLink, X, Smartphone, Wifi } from 'lucide-react';
 
 interface TransferRoomModalProps {
   open: boolean;
@@ -117,7 +117,6 @@ export function TransferRoomModal({
           <div>
             <h3 className="text-base font-extrabold text-white flex items-center gap-1.5">
               <span>Transfer to TV Screen</span>
-              <Sparkles size={14} className="text-amber-400" />
             </h3>
             <p className="text-xs text-zinc-400 font-medium">Move from 1-Device (Phone) to Big TV Display</p>
           </div>

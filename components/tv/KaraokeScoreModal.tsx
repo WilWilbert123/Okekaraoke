@@ -6,7 +6,7 @@
 // ============================================================
 
 import { useEffect, useState, useRef, useMemo } from 'react';
-import { Music2, Play, Sparkles, Star, Flame, PartyPopper, Trophy, Heart, Zap } from 'lucide-react';
+import { Music2, Play, Star, Flame, PartyPopper, Trophy, Heart, Zap } from 'lucide-react';
 
 interface KaraokeScoreModalProps {
   completedSong: {
@@ -30,7 +30,7 @@ function getGradeTitle(score: number) {
   return '🎤 GOOD EFFORT 🎤';
 }
 
-const FIREWORKS_ICONS = [Sparkles, Star, Flame, PartyPopper, Trophy, Heart, Zap];
+const FIREWORKS_ICONS = [Star, Flame, PartyPopper, Trophy, Heart, Zap];
 const FIREWORKS_COLORS = ['#2dd4bf', '#f59e0b', '#ec4899', '#38bdf8', '#a855f7', '#10b981', '#f97316'];
 
 function synthScoreSound(score: number) {

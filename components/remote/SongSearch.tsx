@@ -14,7 +14,6 @@ import {
   Loader2,
   Plus,
   X,
-  Sparkles,
   Music,
   Mic,
   Radio,
@@ -41,6 +40,7 @@ import {
 } from '@/lib/utils/offlineStorage';
 import { addSongToHistory } from '@/lib/utils/songHistory';
 import { OfflineSongThumbnail } from '@/components/remote/OfflineSongThumbnail';
+import { OfflineDownloadsPanel } from '@/components/remote/OfflineDownloadsPanel';
 
 interface SongSearchProps {
   roomCode: string;
@@ -62,7 +62,7 @@ const CATEGORY_FILTERS = [
   { id: 'all', label: 'All Songs', icon: Music },
   { id: 'karaoke', label: 'Karaoke', icon: Mic },
   { id: 'opm', label: 'OPM', icon: Radio },
-  { id: 'pop', label: 'Pop', icon: Sparkles },
+  { id: 'pop', label: 'Pop', icon: Star },
   { id: 'rock', label: 'Rock', icon: Flame },
   { id: 'piano', label: 'Piano', icon: Headphones },
 ];
@@ -1099,6 +1099,19 @@ export const SongSearch = memo(function SongSearch({
       return cat.includes(filterKey) || type.includes(filterKey);
     });
   }, [searched, searchResults, catalog, activeFilter, isOffline, downloadedSongsList, query]);
+
+  // When offline, render the exact same working Offline Downloads screen as Mine -> OFFLINE
+  if (isOffline) {
+    return (
+      <OfflineDownloadsPanel
+        roomCode={roomCode}
+        sessionId={sessionId}
+        guestName={guestName}
+        onReserved={onReserved}
+        onFocusChange={onFocusChange}
+      />
+    );
+  }
 
   return (
     <div className="flex-1 min-h-0 flex flex-col h-full overflow-hidden">

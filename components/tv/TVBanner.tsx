@@ -7,7 +7,7 @@
 // ============================================================
 
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { Megaphone, X, Sparkles } from 'lucide-react';
+import { Megaphone, X } from 'lucide-react';
 import { DEFAULT_BANNER_PRESET_TEXTS } from '@/lib/constants/bannerPresets';
 
 export interface TVBannerProps {
@@ -260,7 +260,6 @@ export function TVBanner({
           >
             <div className="inline-flex items-center gap-3 sm:gap-6 px-6 sm:px-12 shrink-0">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] sm:text-xs font-black text-amber-300 uppercase tracking-widest shrink-0">
-                <Sparkles size={12} className="text-amber-400 animate-pulse" />
                 INUMAN CHRONICLES
               </span>
               {imagesList.map((img, idx) => (
@@ -363,7 +362,6 @@ export function TVBanner({
           </button>
 
           <div className="flex items-center gap-1 mb-1">
-            <Sparkles size={12} className="text-indigo-400" />
             <span className="text-[9px] font-black text-indigo-200 uppercase tracking-widest">ANNOUNCEMENT</span>
           </div>
 
