@@ -19,7 +19,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 const PRIMARY_URL = 'https://www.okekaraoke.sbs/';
 const FALLBACK_URL = 'https://okekaraoke.vercel.app/';
 
-const APP_VERSION = '1.1.9';
+const APP_VERSION = '1.1.10';
 
 export default function App() {
   const webViewRef = useRef<WebView>(null);
@@ -97,37 +97,34 @@ export default function App() {
     }
   };
 
-  // ── Retry connection button ──────────────────────────────────
+  // ── Retry connection button (fresh network check) ────────────
   const handleRetry = () => {
     setIsRetrying(true);
     setIsOfflineMode(false);
     setIsOpeningOffline(false);
     offlineFallbackTriedRef.current = false;
-    // Reset to primary URL to try loading again
     setCurrentUrl(PRIMARY_URL);
     setReloadKey((prev) => prev + 1);
     setTimeout(() => {
+      webViewRef.current?.reload();
       setIsRetrying(false);
-    }, 1500);
+    }, 1200);
   };
 
   // ── Proceed to Offline Solo Karaoke Mode ───────────────────────
+  // Uses the cached PRIMARY_URL + reload flow (with LOAD_CACHE_ELSE_NETWORK)
+  // so Android WebView opens the cached app & downloaded songs immediately.
   const handleProceedToOfflineMode = () => {
     setIsOpeningOffline(true);
     setIsRetrying(false);
     setIsOfflineMode(true);
     offlineFallbackTriedRef.current = false;
-
-    // Always use the last known working origin (defaults to PRIMARY_URL),
-    // never the uncached fallback domain, so Service Worker cache & downloaded songs load properly.
-    const base = lastGoodOriginRef.current || PRIMARY_URL.replace(/\/$/, '');
-    const offlineUrl = `${base}/remote/OFFLINE`;
-    console.log('[App] Proceeding to offline mode URL (cache-first):', offlineUrl);
-    setCurrentUrl(offlineUrl);
+    setCurrentUrl(PRIMARY_URL);
     setReloadKey((prev) => prev + 1);
     setTimeout(() => {
+      webViewRef.current?.reload();
       setIsOpeningOffline(false);
-    }, 1500);
+    }, 1200);
   };
 
   const renderErrorScreen = () => {
